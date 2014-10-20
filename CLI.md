@@ -1,6 +1,29 @@
 # Command Line
-The SDL server should be started via command line.  If you wish to start the SDL server when a computer is booted, we recommend using a cron job rather than an init script.
+The SDL server should be started via command line.  If you wish to start the SDL server when a computer is booted, we recommend using a cron job rather than an init script.  Below describes different ways to start the server.
 
+<a name="cliIndex" />
+
+* [Start Server](#startServer)
+* [Arguments](#arguments)
+    * [Argument List](#argumentList)
+* [Environment Modes](#environmentModes)
+    * [Local Mode](#environmentLocal)
+    * [Development Mode](#environmentDevelopment)
+    * [Production Mode](#environmentProduction)
+
+
+<a name="startServer" />
+## Start Server
+The SDL node server can be started just as any other node.js server:
+
+    node app.js
+
+However, we recommend using [Fox.js](https://github.com/ssmereka/foxjs) because it makes management of the server easy.  So instead use:
+
+    fox start
+
+
+<a name="arguments" />
 ## Arguments
 Command line arguments can be passed to into a node application when starting the server.  The arguments allow you to trigger special conditions or events.  One example is installing the server:
 
@@ -10,6 +33,7 @@ When using [Fox.js](https://github.com/ssmereka/foxjs), place arguments you want
 
     fox start -- -i
 
+<a name="argumentList" />
 ### Argument List
 The SDL node server accepts the following command line arguments:
 
@@ -17,10 +41,11 @@ The SDL node server accepts the following command line arguments:
 * `-u`: **Uninstall** the node server by undoing any tasks the install performed.  This includes removing items from the database, deleting folders, etc.
 
 
-<a name="enviormentModes" />
+<a name="environmentModes" />
 ## Environment Modes
 The SDL server can be run in several different environment modes.  Each mode enables or disables specific features.  Here is a description of each environment mode supported by the SDL server:
 
+<a name="environmentLocal" />
 ### Local Mode
 Local environment mode is setup for developing on your local machine.  This means the server's IP address is [localhost:3000](http://localhost:3000) and uses a local instance of MongoDB.  The server also has debug mode enabled, which should display additional logs in the console and in the API calls.
 
@@ -34,7 +59,7 @@ If you are using [Fox.js](https://github.com/ssmereka/foxjs), then you can use t
 
 When using fox in local mode the server will be started with an application called nodemon.  This application will automatically restart your server whenever a file is changed, a huge time saver.
 
-
+<a name="environmentDevelopment" />
 ### Development Mode
 Development environment mode is setup for developing on an external machine.  This means the server's IP and database information should be set using the SDL server's config object.  The server also has debug mode enabled, which should display additional logs in the console and in the API calls.
 
@@ -48,7 +73,7 @@ If you are using [Fox.js](https://github.com/ssmereka/foxjs), then you can use t
 
 When using fox in development mode the server will be started with an application called pm2.  This application will automatically restart your server whenever a file is changed or crashes.
 
-
+<a name="environmentProduction" />
 ### Production Mode
 Production environment mode is setup for running your server in production.  This means the server's IP and database information should be set using the SDL server's config object.  The server also has debug mode disabled.
 
