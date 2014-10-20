@@ -2,9 +2,9 @@
 * [Install Node.js & NPM](./Install Node.js)
 
 ##  [[Command Line|CLI]]
-* [Commands](./CLI#commands)
+* [Start Server](./CLI#startServer)
+* [Arguments](./CLI#arguments)
 * [Environment Modes](./CLI#environmentModes)
-* [Options](./CLI#options)
 
 ## [[Config|Config]]
 * [Access Tokens](./Config#accesstoken)
