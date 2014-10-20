@@ -27,9 +27,6 @@ A few guides that explain how to install Node.js.  Remember there is always more
 
         echo "Node Version: " `node -v` && echo "NPM Version:  " `npm -v`
 
-  6. Setup npm to avoid root permission errors when installing global packages.
-
-        npm config set prefix ~/npm && echo "export PATH=\"\$PATH:$HOME/npm/bin\"" >> .bashrc && export PATH="$PATH:$HOME/npm/bin"
 
 <a name="macosx" />
 ## Mac OS X
