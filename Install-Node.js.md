@@ -27,6 +27,9 @@ A few guides that explain how to install Node.js.  Remember there is always more
 
         echo "Node Version: " `node -v` && echo "NPM Version:  " `npm -v`
 
+  6. Setup global node modules to be installed locally to get around permission issues.
+
+        echo prefix = ~/.npm >> ~/.npmrc
 
 <a name="macosx" />
 ## Mac OS X
