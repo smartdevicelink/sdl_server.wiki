@@ -29,10 +29,10 @@ In a Linux environment you installed [Fox.js](https://github.com/ssmereka/foxjs)
 ### Solution:
 You need to add the fox node module to your path.  You can do this by editing your current and future PATH variable.  For example, if the path to your npm folder is `$HOME/npm/bin` then you can add it to your path like this:
 
-      export PATH="$PATH:$HOME/npm/bin"
+      export PATH="$PATH:$HOME/.npm/bin"
 
 You can test to see if this command worked by typing in the `fox` command.  If this fixed your error(s), then ensure that your PATH variable always contains the path to the npm bin folder.  You can do this by adding the above command to your `.bashrc` or equivalent file.
 
-      echo "export PATH=\"\$PATH:$HOME/npm/bin\"" >> .bashrc
+      echo "export PATH=\"\$PATH:$HOME/.npm/bin\"" >> .bashrc
 
 ***
