@@ -31,6 +31,10 @@ A few guides that explain how to install Node.js.  Remember there is always more
 
         echo prefix = ~/.npm >> ~/.npmrc
 
+  7. Global modules sometimes contain executables.  You can make these available by adding npm's `bin` folder to your path.
+
+        export PATH="$PATH:$HOME/.npm/bin" && echo "export PATH=\"\$PATH:$HOME/.npm/bin\"" >> .bashrc
+
 <a name="macosx" />
 ## Mac OS X
 
