@@ -1,4 +1,3 @@
-# Getting Started
 A quick guide to installing, configuring, and running an instance of the SDL server.
 
   1. Install [Node.js](http://nodejs.org/) and [NPM](https://www.npmjs.org/), you can use this [guide](https://github.com/smartdevicelink/sdl_server/wiki/Install-Node.js).
