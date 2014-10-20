@@ -1,4 +1,3 @@
-# How to Install Node.js
 A few guides that explain how to install Node.js.  Remember there is always more than one way, so please help us document better ways.
 
   * [Ubuntu](#ubuntu)
