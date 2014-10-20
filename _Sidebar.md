@@ -1,5 +1,5 @@
 ## [[Getting Started|Getting_Started]]
-* [Install Node.js & NPM](./Getting_Started#installNode)
+* [Install Node.js & NPM](./Install Node.js)
 
 ##  [[Command Line|CLI]]
 * [Commands](./CLI#commands)
