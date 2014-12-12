@@ -20,3 +20,5 @@
 ## [[Contribute|Contribute]]
 
 ## [[Help|Help]]
+
+## [[FAQ|FAQ]]
