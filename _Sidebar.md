@@ -17,6 +17,8 @@
 * [System](./Config#system)
 * [Tracker](./Config#tracker)
 
+## [[Policies|Policies]]
+
 ## [[Contribute|Contribute]]
 
 ## [[Help|Help]]
