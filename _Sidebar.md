@@ -18,6 +18,13 @@
 * [Tracker](./Config#tracker)
 
 ## [[Policies|Policies]]
+* [Application Policies](./Policies#applicationPolicies)
+* [Consumer Friendly Messages](./Policies#consumerFriendlyMessages)
+* [Device Data](./Policies#deviceData)
+* [Functional Groupings](./Policies#functionalGroupings)
+* [Module Config](./Policies#moduleConfig)
+* [Module Meta](./Policies#moduleMeta)
+* [Usage and Errors](./Policies#usageAndErrors)
 
 ## [[Contribute|Contribute]]
 
