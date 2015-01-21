@@ -216,7 +216,7 @@ Inside each language object is the data to be read or spoken by the SDL system. 
 
 
 
-<a name="" />
+<a name="dataDictionary" />
 ## Data Dictionary
 You can checkout the full [Data Dictionary](http://goo.gl/JiEyOS).
 
