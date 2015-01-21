@@ -218,7 +218,7 @@ Inside each language object is the data to be read or spoken by the SDL system. 
 
 <a name="dataDictionary" />
 ## Data Dictionary
-You can checkout the full <a href="http://goo.gl/JiEyOS" target="_blank">Data Dictionary</a>.
+You can checkout the full <a href="http://goo.gl/HY5xLN" target="_blank">Data Dictionary</a>.
 
 <a name="deviceData" />
 ## Device Data
