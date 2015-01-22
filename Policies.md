@@ -539,7 +539,7 @@ Additional vehicle information is stored in the module meta property.
 
 <a name="policyTableUpdate" />
 ## Policy Table Update
-Periodically changes will be made to a policy table, either by the server or core.  In order to synchronize the two tables a policy table update must be performed.  An update is triggered by core by either an application connecting for the first time or by one of the [policy table update configurations](#policyTableUpdateConfigurations).  To perform an update core sends its current policy table to the server where the data is merged to form a single policy table.  Then the policy table is sent back to core.  
+Periodically changes will be made to a policy table, either by the server or core.  In order to synchronize the two tables a policy table update must be performed.  An update is triggered by core by either an application connecting for the first time or by one of the [policy table update configurations](#moduleConfigPolicyTableUpdateConfigurations).  To perform an update core sends its current policy table to the server where the data is merged to form a single policy table.  Then the policy table is sent back to core.  
 
 <a name="policyTableUpdateSequenceDiagram" />
 ### Policy Table Update Sequence Diagram
