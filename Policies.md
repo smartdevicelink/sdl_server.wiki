@@ -30,7 +30,7 @@ The following documentation has not yet been reviewed by the community to ensure
   * [Module Config](#moduleConfig)
     * [Example](#moduleConfigExample)
     * [Notifications](#moduleConfigNotifications)
-    * [Policy Table Updates](#moduleConfigPolicyTableUpdates)
+    * [Policy Table Update Configurations](#moduleConfigPolicyTableUpdateConfigurations)
     * [Preloaded Policy Tables](#moduleConfigPreloadedPolicyTables)
     * [Server Requests](#moduleConfigServerRequests)
     * [Vehicle Information](#moduleConfigVehicleInformation)
@@ -40,6 +40,9 @@ The following documentation has not yet been reviewed by the community to ensure
     * [Module Version](#moduleMetaModuleVersion)
     * [Policy Table Update](#moduleMetaPolicyTableUpdate)
     * [Vehicle Data](#moduleMetaVehicleData)
+  * [Policy Table Update](#policyTableUpdate)
+    * [Sequence Diagram](#policyTableUpdateSequenceDiagram)
+    * [Sequence Diagram Steps](#policyTableUpdateSequenceDiagram)
   * [Usage and Errors](#usageAndErrors)
     * [Application Errors](#usageAndErrorsApplicationErrors)
     * [Example](#usageAndErrorsExample)
@@ -379,7 +382,7 @@ The module configuration property contains information used to configure core fo
 
   * [Example](#moduleConfigExample)
   * [Notifications](#moduleConfigNotifications)
-  * [Policy Table Updates](#moduleConfigPolicyTableUpdates)
+  * [Policy Table Update Configurations](#moduleConfigPolicyTableUpdateConfigurations)
   * [Preloaded Policy Tables](#moduleConfigPreloadedPolicyTables)
   * [Server Requests](#moduleConfigServerRequests)
   * [Vehicle Information](#moduleConfigVehicleInformation)
@@ -399,9 +402,9 @@ There is a limit for the number of notifications that can be displayed per prior
 | voiceCommunication | Number | Number of voice communication notifications that can be displayed per minute. |
 
 
-<a name="moduleConfigPolicyTableUpdates" />
-### Policy Table Updates
-Periodically changes will be made to a policy table, either by the server or core.  This means core needs to check periodically for changes made by the server.  You can configure when core will check using the following configurations.
+<a name="moduleConfigPolicyTableUpdateConfigurations" />
+### Policy Table Update Configurations
+Periodically changes will be made to a policy table, either by the server or core.  This means core should periodically perform a policy table update, which synchronizes the two tables.  You can configure when core will check using the following configurations.
 
 | Property | Type | Description |
 | -------- | ---- | ----------- |
@@ -534,12 +537,40 @@ Additional vehicle information is stored in the module meta property.
     }
 
 
+<a name="policyTableUpdate" />
+## Policy Table Update
+Periodically changes will be made to a policy table, either by the server or core.  In order to synchronize the two tables a policy table update must be performed.  An update is triggered by core by either an application connecting for the first time or by one of the [policy table update configurations](#policyTableUpdateConfigurations).  To perform an update core sends its current policy table to the server where the data is merged to form a single policy table.  Then the policy table is sent back to core.  
+
+<a name="policyTableUpdateSequenceDiagram" />
+### Policy Table Update Sequence Diagram
+![Policy Table Update Sequence Diagram](https://raw.githubusercontent.com/smartdevicelink/sdl_server/master/docs/sdl_server_policy_request_sequence_diagram.jpg)
+
+<a name="policyTableUpdateSequenceDiagramSteps" />
+### Policy Table Update Sequence Diagram Steps
+1. A policy table update is triggered by SDL core.
+2. An OnSystemRequest RPC is created with a request type of proprietary.  The RPC contains current policy table in binary and a URL from one of the endpoints defined in the [module config](#moduleConfigServerRequests).  In addition HTML request headers can be present to be used when making the request.
+3. The RPC's data is, optionally, encrypted using a synchronous key known only to SDL core and SDL server.  The URL and headers are not encrypted since they are required by the mobile library to forward the request to the SDL server.
+4. The RPC is then sent to the mobile library.
+5. The mobile library will ignore the request body, because it is marked as proprietary, and will forward the request to the URL included in the OnSystemRequest RPC.
+6. When the server receives the policy table update request it will first lookup the module in the server's database using a unique identifier.  If the module is not found an error will be retured in the server's response.
+7. If the policy table is encrypted, then the server will use the symmetric key found in the module's database record, the one we just looked up, to decrypt the policy table.  If the data cannot be decrypted, then the data is not from a trusted source and an error is returned the server's response.
+8. The policy table from the request is then synchronized with the policy table from the module's database record.  Typically [Usage and Error Counts](#usageAndErrors), [Device Data](#deviceData), and [Module Meta](#moduleMeta) contain new information to be added or overriden on the module's current database record.  Where as the other fields from the module's current database record typically override the request's policy table.
+9. Once the two policy table files are synchronized, then the newly generated policy table is saved in the server's database.
+10. Then the new policy table is, optionally, encrypted using the same symmetric key used to decrypt the policy update request.
+11. Finally the policy table is returned in the response to the policy update request.
+12. The mobile library then forwards the server's response to core using a SystemRequest RPC message.
+13. After being received by core the response body, if encrypted, is decrypted using the symmetric key used to make the original request.  If the body cannot be decrypted, then the data is not from a trusted source and an error is returned to the mobile library using a SystemRequestResponse RPC.
+14. The new policy table is stored, replacing the old policy table.
+15. If the response is valid and everything updates ok, then success is returned to the mobile library using a SystemRequestResponse RPC.
+
+
+
 <a name="usageAndErrors" />
 ## Usage and Errors
 Some usage and error statistics are collected to help developers debug problems and improve SDL.  The information does not contain any user information and is very small as to use as little mobile data as possible.  This data is sent to the SDL server when performing a policy table update.
 
 
-  * [Application Errors](usageAndErrorsApplicationErrors)
+  * [Application Errors](#usageAndErrorsApplicationErrors)
   * [Example](#usageAndErrorsExample)
   * [General Errors](usageAndErrorsGeneralErrors)
 
