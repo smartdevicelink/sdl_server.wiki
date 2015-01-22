@@ -25,6 +25,7 @@
 * [Functional Groupings](./Policies#functionalGroupings)
 * [Module Config](./Policies#moduleConfig)
 * [Module Meta](./Policies#moduleMeta)
+* [Policy Table Update](./Policies#policyTableUpdate)
 * [Usage and Errors](./Policies#usageAndErrors)
 
 ## [[Contribute|Contribute]]
