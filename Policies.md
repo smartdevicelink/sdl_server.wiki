@@ -564,14 +564,14 @@ Periodically changes will be made to a policy table, either by the server or cor
 
 <a name="policyTableUpdateSequenceDiagramSteps" />
 ### Policy Table Update Sequence Diagram Steps
-1. A policy table update is triggered by SDL core and a snapshot of the current policy table is created.
+1. A policy table update is triggered by SDL core and a snapshot of the current policy table is created.  The snapshot includes the entire local policy table with one exception.  Only the version number property of the [consumer friendly messages](#consumerFriendlyMessagesExample) section is included in the snapshot.
 2. An OnSystemRequest RPC is created with a request type of proprietary.  The RPC contains a policy table snapshot in binary and a URL from one of the endpoints defined in the [module config](#moduleConfigServerRequests).  In addition HTML request headers can be present to be used when making the request.
 3. The RPC's data is, optionally, encrypted using a synchronous key known only to SDL core and SDL server.  The URL and headers are not encrypted since they are required by the mobile library to forward the request to the SDL server.
 4. The RPC is then sent to the mobile library.
 5. The mobile library will ignore the request body containing the policy table snapshot, because it is marked as proprietary, and will forward the request to the URL included in the OnSystemRequest RPC.  If the request fails to send then the mobile library will attempt to retry using the configuration specified in the [module config](#moduleConfig).
 6. When the server receives the policy table update request it will first lookup the module in the server's database using a unique identifier.  If the module is not found an error will be retured in the server's response.
 7. If the policy table snapshot is encrypted, then the server will use the symmetric key found in the module's database record, the one we just looked up, to decrypt the policy table snapshot.  If the data cannot be decrypted, then the data is not from a trusted source and an error is returned in the server's response.
-8. The aggregate usage data from the received policy table snapshot is recorded to the server's database. Typically [Usage and Error Counts](#usageAndErrors), [Device Data](#deviceData), and [Module Meta](#moduleMeta) contain usage data to be recored.
+8. The aggregate usage data and vehicle data in the received policy table snapshot is recorded to the server's database. Typically [Usage and Error Counts](#usageAndErrors), [Device Data](#deviceData), and [Module Meta](#moduleMeta) contain data to be recored.
 9. A policy table update is created based on the received policy table snapshot.  Note that only applications listed in the policy snapshot will be included in the update.  In addition, if the [consumer friendly messages version number](#consumerFriendlyMessagesGeneralInformation) is lower than the version available on the server, then the updated consumer friendly messages will also be included in the policy update.
 10. Then the policy table update is, optionally, encrypted using a symmetric key from the module record we previously looked up.
 11. Finally the policy table update is returned in the response to the policy update request.
