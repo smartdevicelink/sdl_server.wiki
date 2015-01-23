@@ -73,11 +73,28 @@ Settings for a specific application are stored as a property named after the app
 | default_hmi | String | [HMI level](./HMI Level) given to the application following a successful registration with SDL core. |
 | groups | Array of Strings | A list of functional groupings the application has access to. |
 | preconsented_groups | Array of Strings | List of [functional groupings](#functionalGroupings) that do not require a user consent because the consent has already been given in another place. (e.g. an application EULA) |
-| AppHMIType | Array of Strings | List of [HMI Types](./HMI Types) used to group the application into different containers in an HMI system. |
+| AppHMIType | Array of Strings | List of [HMI Types](#applicationPoliciesApplicationHmiTypes) used to group the application into different containers in an HMI system. |
 | memory_kb | String | //TODO: Define this |
 | watchdog_timer_ms | String | //TODO: Define this |
 | certificate | String | //TODO: Define this |
 | nicknames | Array of Strings | A list of names the application goes by. |
+
+<a name="applicationPoliciesApplicationHmiTypes" />
+#### Application HMI Types
+An application can be categorized by an HMI type allowing the SDL system understand how to appropriately handle the application.  There are several HMI types listed below.
+
+| Application HMI Type | Description |
+| -------------------- | ----------- |
+| BACKGROUND_PROCESS | //TODO: Add description |
+| COMMUNICATION | //TODO: Add description |
+| DEFAULT | //TODO: Add description |
+| INFORMATION | //TODO: Add description |
+| MEDIA | //TODO: Add description |
+| MESSAGING | //TODO: Add description |
+| NAVIGATION | //TODO: Add description |
+| SOCIAL | //TODO: Add description |
+| SYSTEM | //TODO: Add description |
+| TESTING | //TODO: Add description |
 
 
 <a name="applicationPoliciesDefault" />
