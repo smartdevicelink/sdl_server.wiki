@@ -560,7 +560,7 @@ Periodically changes will be made to a policy table, either by the server or cor
 11. Finally the policy table update is returned in the response to the policy update request.
 12. The mobile library then forwards the server's response to core using a SystemRequest RPC message.
 13. After being received by core the response body, if encrypted, is decrypted using a symmetric key.  If the body cannot be decrypted, then the data is not from a trusted source and an error is returned to the mobile library using a SystemRequestResponse RPC.
-14. The policy table update is applied by replacing the following fields in the local policy table with the fields from the policy table update:  [module config](), [functional groupings](), and [application policies]().  In addition, if the [consumer friendly messages]() section of the policy table update contains a **messages** subsection, then the entire [consumer friendly messages]() portion of the local policy table will be replaced with the values from the policy table update.
+14. The policy table update is applied by replacing the following fields in the local policy table with the fields from the policy table update:  [module config](#moduleConfig), [functional groupings](#functionalGroupings), and [application policies](#applicationPolicies).  In addition, if the [consumer friendly messages](#consumerFriendlyMessages) section of the policy table update contains a **messages** subsection, then the entire [consumer friendly messages](#consumerFriendlyMessages) portion of the local policy table will be replaced with the values from the policy table update.
 15. If the response is valid and everything updates ok, then success is returned to the mobile library using a SystemRequestResponse RPC.
 
 
