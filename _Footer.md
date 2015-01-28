@@ -1,3 +1,3 @@
 <p align="center">
-  <img src="http://i.imgur.com/5kklqPi.png"/>
+  <img src="http://i.imgur.com/QwZ9uKG.png"/>
 </p>
