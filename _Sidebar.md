@@ -14,5 +14,3 @@
 ## [Contribute](https://github.com/smartdevicelink/sdl_server/blob/master/CONTRIBUTING.md)
 
 ## [[Help|Help]]
-
-## [[FAQ|FAQ]]
