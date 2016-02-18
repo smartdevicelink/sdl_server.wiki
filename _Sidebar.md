@@ -11,7 +11,7 @@
 * [Policy Table Update](./Policies#policyTableUpdate)
 * [Usage and Errors](./Policies#usageAndErrors)
 
-## [[Contribute|Contribute]]
+## [Contribute](https://github.com/smartdevicelink/sdl_server/blob/master/CONTRIBUTING.md)
 
 ## [[Help|Help]]
 
