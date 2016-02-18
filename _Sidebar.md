@@ -1,5 +1,4 @@
 ## [[Getting Started|Getting Started]]
-* [Install Node.js & NPM](./Install Node.js)
 
 ## [[Policies|Policies]]
 * [Application Policies](./Policies#applicationPolicies)
