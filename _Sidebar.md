@@ -12,5 +12,3 @@
 * [Usage and Errors](./Policies#usageAndErrors)
 
 ## [Contribute](https://github.com/smartdevicelink/sdl_server/blob/master/CONTRIBUTING.md)
-
-## [[Help|Help]]
