@@ -1,5 +1,5 @@
-## [[Getting Started|GettingStarted]]
-* [Installation](./GettingStarted#installation)
+## Getting Started
+* [[Installation|Installation]]
 
 ## [[Policies|Policies]]
 * [Application Policies](./Policies#applicationPolicies)
