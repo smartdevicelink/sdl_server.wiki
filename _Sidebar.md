@@ -1,4 +1,5 @@
-## [Getting Started](https://github.com/smartdevicelink/sdl_server#getting-started)
+## [[Getting Started|Getting Started]]
+* [Installation](./Getting Started#installation)
 
 ## [[Policies|Policies]]
 * [Application Policies](./Policies#applicationPolicies)
