@@ -7,9 +7,10 @@ The most up-to-date branch is v2. Switch to it.
 ```
 git checkout v2
 ```
+
 The new version of the policy server requires a SQL database. Currently the only supported one is PostgreSQL, but [[you can create a module for your favorite database.|Database Module]] This guide will not cover how to get one running.
 
-Once you set up a database (locally or remotely) you'll need to supply the policy server with some environment variables. This policy server uses the [[dotenv module|https://www.npmjs.com/package/dotenv]], meaning you can write all your environment variables in a `.env` file located in the `server` directory.
+Once you set up a database (locally or remotely) you'll need to supply the policy server with some environment variables. This policy server uses the [[dotenv module|https://www.npmjs.com/package/dotenv]], meaning you can write all your environment variables in a `.env` file located in the `server` directory. The policy server will load the variables at `/server/.env`
 
 Here are the environment variables that will most likely be used:
 
