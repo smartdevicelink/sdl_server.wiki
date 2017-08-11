@@ -42,4 +42,4 @@ Run the following command to finalize set up and start the server in staging mod
 
 `npm run-script start-pg-staging`
 
-So now you have a server running! Now what? 
+So now you have a server running! Next, learn about [[the different lifecycles of the server|Lifecycles]]
