@@ -36,7 +36,7 @@ The policy server comes with migration scripts that can be run using npm scripts
 
 * `start-pg-staging`: Runs the migration up script which initializes data in the database, sets the environment to `staging` and starts the policy server
 * `start-pg-production`: Runs the migration up script which initializes data in the database, sets the environment to `production` and starts the policy server
-* `db-migrate-reset-pg-staging`: Runs the migration down script which drops all the data and tables in the database
+* `db-migrate-reset-pg-staging`: Runs the migration down script which drops all the data and tables in the staging database
 
 Run the following command to finalize set up and start the server in staging mode.
 
