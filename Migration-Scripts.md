@@ -1,0 +1,3 @@
+Migration scripts are important because they automate inserting and removing data from the database. Therefore, the server should _always_ have data inserted and removed through migration up and down scripts. The `package.json` file has sample scripts which run those migrations, but if those migrations need to be edited, then go to the folder `server/migrations/sqls`. 
+
+These scripts contain set up and tear down SQL statements. It is also the source of the module config object and consumer friendly messages object. The migration up file needs to be modified to edit either of those objects and the server will need to be restarted for those changes to take effect.
