@@ -2,6 +2,7 @@
 * [[Installation|Installation]]
 * [[Lifecycles|Lifecycles]]
 * [[Custom Modules|Custom Modules]]
+* [[Migration Scripts|Migration Scripts]]
 
 ## [[Policies|Policies]]
 * [Application Policies](./Policies#applicationPolicies)
