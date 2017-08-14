@@ -27,6 +27,6 @@ If the `/api/v1/policy` endpoint gets hit then the requester wants a policy tabl
 
 The consumer friendly messages, the module config, and the functional groups are already built, so there's no extra computation needed there. The app policies object needs extra logic because that object is where applications are given or denied permissions. 
 
-For now, all applications are given permissions by default only if their uuid is found in the policy server database. The approved uuids are then looked up in the database and the full application is reconstructed. Next, these app policies object is constructed using the information of the applications given. The policy server hands off this work to the `policy-builders` module. When finished, the policy server sends the full policy table as a response.
+For now, all applications are given permissions by default only if their uuid is found in the policy server database. The approved uuids are then looked up in the database and the full application is reconstructed. Next, the app policies object is constructed using the information from the applications. The policy server hands off this work to the `policy-builders` module. When finished, the policy server sends the full policy table as a response.
 
 Now that life cycles are covered, it's time to learn about [[creating custom modules for the policy server|Custom Modules]]
