@@ -63,4 +63,4 @@ Full explanations are given in the [[source code|https://github.com/smartdevicel
 * `preRunAppPolicyObject`: Invoked when a policy table update happens. Here is where defaults can be set up before iterating through each approved application. 
 * `createAppPolicyObject`: Invoked when a policy table update happens. Here is where functional groups are assigned to applications, and which functional groups are assigned may depend on the permissions those applications asked for. After this function is invoked for every approved application, the policy table is constructed and sent to the requester.
 
-These modules will cover most of a developer's needs, but there's still two pieces of information that cannot be edited given current knowledge: the module config object and the consumer friendly messages object. [[Go here to learn how to edit those objects|Migration Scripts]]
+These modules will cover most of a developer's needs, but there's still two pieces of information that cannot be edited given current knowledge: the module config object and the consumer friendly messages object. [[Go here to learn how to edit those objects.|Migration Scripts]]
