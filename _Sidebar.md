@@ -1,5 +1,7 @@
 ## Getting Started
 * [[Installation|Installation]]
+* [[Lifecycles|Lifecycles]]
+* [[Custom Modules|Custom Modules]]
 
 ## [[Policies|Policies]]
 * [Application Policies](./Policies#applicationPolicies)
