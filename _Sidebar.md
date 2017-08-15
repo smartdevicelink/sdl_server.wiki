@@ -1,5 +1,6 @@
 ## Getting Started
 * [[Installation|Installation]]
+* [[API|API]]
 * [[Lifecycles|Lifecycles]]
 * [[Custom Modules|Custom Modules]]
 * [[Migration Scripts|Migration Scripts]]
